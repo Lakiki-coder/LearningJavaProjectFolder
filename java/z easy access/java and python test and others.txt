@@ -1,0 +1,191 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class Task1 {
+    
+    // Method to check if inputs are strings (example implementation)
+    public static boolean ifString(String first, String second) {
+        return first instanceof String && second instanceof String;
+    }
+    
+    // Method to check if inputs are negative
+    public static void ifZero(int first, int second) {
+        if (first < 0 || second < 0) {
+            throw new IllegalArgumentException("Inputs cannot be negative");
+        }
+    }
+    
+    // Method to check if son's age is greater than father's age
+    public static void validateAges(int currentFatherAge, int currentSonAge) {
+        if (currentFatherAge < 0 || currentSonAge < 0) {
+            throw new IllegalArgumentException("Ages cannot be negative");
+        }
+        if (currentFatherAge < currentSonAge) {
+            throw new IllegalArgumentException("Father's age cannot be less than son's age");
+        }
+        if (currentSonAge > currentFatherAge) { // This is redundant with previous check
+            throw new IllegalArgumentException("Son's age cannot be greater than father's age");
+        }
+    }
+    
+    // Example method for average score (assuming this was intended)
+    public static int averageScore(int firstScore, int secondScore, int thirdScore) {
+        if (firstScore < 0 || secondScore < 0 || thirdScore < 0) {
+            throw new IllegalArgumentException("Scores cannot be negative");
+        }
+        return (firstScore + secondScore + thirdScore) / 3;
+    }
+
+    @Test
+    public void testIfTask2Work() {
+        int firstScore = 90;
+        int secondScore = 95;
+        int thirdScore = 100;
+        
+        int result = Task1.averageScore(firstScore, secondScore, thirdScore);
+        assertEquals(95, result);
+    }
+    
+    @Test
+    public void testIfUserInputString() {
+        String firstNumber = "orange";
+        String secondNumber = "mango";
+        
+        boolean result = Task1.ifString(firstNumber, secondNumber);
+        assertTrue(result);
+    }
+    
+    @Test
+    public void testIfUserInputLessThanZero() {
+        int firstScore = -1;
+        int secondScore = -2;
+        
+        // Test that exception is thrown for negative inputs
+        assertThrows(IllegalArgumentException.class, () -> {
+            Task1.ifZero(firstScore, secondScore);
+        });
+    }
+    
+    @Test
+    public void testIfUserInputGreaterThanZero() {
+        int firstScore = 102;
+        int secondScore = 110;
+        
+        // This test doesn't make sense as-is - positive numbers should not throw exceptions
+        // If you want to test valid inputs:
+        assertDoesNotThrow(() -> {
+            Task1.ifZero(firstScore, secondScore);
+        });
+    }
+    
+    @Test
+    public void testInvalidAges() {
+        // Test son older than father
+        assertThrows(IllegalArgumentException.class, () -> {
+            Task1.validateAges(30, 40);
+        });
+        
+        // Test negative ages
+        assertThrows(IllegalArgumentException.class, () -> {
+            Task1.validateAges(-5, 20);
+        });
+    }
+}
+
+
+
+
+
+>>>> python testing<<<<<
+
+
+import unittest
+from Task1 import average_score
+
+class TestAverageScore(unittest.TestCase):
+
+    def test_invalid_input_type(self):
+        self.assertRaises(ValueError, average_score, "go", "we", "up")
+
+    def test_scores_out_of_range_negative(self):
+        self.assertRaises(ValueError, average_score, -1, -10, 99)
+
+    def test_scores_out_of_range_positive(self):
+        self.assertRaises(ValueError, average_score, 101, 0, 0)
+
+    def test_scores_out_of_range_high(self):
+        self.assertRaises(ValueError, average_score, 120, 21, 199)
+
+    def test_valid_scores_grade_A(self):
+        self.assertEqual(average_score(95, 90, 92), "A")
+
+    def test_valid_scores_grade_B(self):
+        self.assertEqual(average_score(85, 82, 88), "B")
+
+    def test_valid_scores_grade_C(self):
+        self.assertEqual(average_score(75, 78, 72), "C")
+
+    def test_valid_scores_grade_D(self):
+        self.assertEqual(average_score(65, 62, 68), "D")
+
+    def test_valid_scores_grade_F(self):
+        self.assertEqual(average_score(50, 55, 45), "F")
+
+def average_score(score_one, score_two, score_three):
+    for score in [score_one, score_two, score_three]:
+        if not isinstance(score, (int, float)):
+            raise ValueError("Scores must be numbers")
+        if score < 0 or score > 100:
+            raise ValueError("Scores must be between 0 and 100")
+    
+    average = (score_one + score_two + score_three) / 3
+    
+    if 90 <= average <= 100:
+        return "A"
+    elif 80 <= average < 90:
+        return "B"
+    elif 70 <= average < 80:
+        return "C"
+    elif 60 <= average < 70:
+        return "D"
+    else:
+        return "F"
+
+
+
+>>>object    <<<<<
+
+    let contacts = [];
+
+    function showMenu() {
+      return prompt(
+        "Contact Book:\n" +
+        "1. Add Contact\n" +
+        "2. Search Contact\n" +
+        "3. Edit Contact\n" +
+        "4. Delete Contact\n" +
+        "5. Show All Contacts\n" +
+        "6. Exit\n\n" +
+        "Choose an option (1-6):"
+      );
+    }
+
+    function addContact() {
+      const name = prompt("Enter name:");
+      const phone = prompt("Enter phone:");
+      const email = prompt("Enter email:");
+
+      contacts.push({ name, phone, email });
+      alert("Contact saved!");
+    }
+
+    function searchContact() {
+      const searchName = prompt("Enter name to search:");
+      const results = contacts.filter(c => c.name.toLowerCase().includes(searchName.toLowerCase()));
+
+      if (results.length === 0) {
+        alert("No contacts found.");
+      } else {
+        let output = "Search Results:\n
+```
